@@ -1,0 +1,1487 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>지연이자·법원 인지대·송달료 계산기 · 내용증명 자동 작성 (2026)</title>
+<meta name="description" content="민법 5%·상법 6%·소송촉진법 12% 법정이율로 지연손해금을 일할 계산하고, 소가별 민사소송 인지대(전자소송 10% 감액)와 송달료(1회분 5,640원)를 계산합니다. 청구 내용을 넣으면 내용증명 초안을 바로 복사·인쇄·저장할 수 있습니다.">
+<meta name="keywords" content="지연이자 계산기,법정이율 12%,지연손해금,인지대 계산,송달료 계산,전자소송 인지대,내용증명 작성,내용증명 양식,민사소송 비용,소가 계산,지급명령">
+<meta name="author" content="채권·소송 계산기">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#2563eb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)">
+<meta name="format-detection" content="telephone=no">
+<link rel="canonical" href="https://yunhaer.github.io/legal-claims-kit/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Cpath d='M18 40l10-10 7 7 13-13' stroke='%23fff' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+
+<!-- Open Graph / SNS 공유 -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="채권·소송 계산기">
+<meta property="og:title" content="지연이자 · 인지대 · 송달료 계산기, 내용증명까지">
+<meta property="og:description" content="법정이율 5%·6%·12% 지연손해금, 소가별 인지대와 송달료, 내용증명 초안을 한 화면에서.">
+<meta property="og:image" content="https://yunhaer.github.io/legal-claims-kit/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="지연이자 · 인지대 · 송달료 계산기, 내용증명까지">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://yunhaer.github.io/legal-claims-kit/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="지연이자 · 인지대 · 송달료 계산기, 내용증명까지">
+<meta name="twitter:description" content="법정이율 5%·6%·12% 지연손해금, 소가별 인지대와 송달료, 내용증명 초안을 한 화면에서.">
+<meta name="twitter:image" content="https://yunhaer.github.io/legal-claims-kit/og-image.png">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "미수금 지연이자 · 법원 인지대 · 송달료 · 내용증명 생성기",
+      "url": "https://yunhaer.github.io/legal-claims-kit/",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "All",
+      "inLanguage": "ko",
+      "description": "민법 5%·상법 6%·소송촉진법 12% 법정이율로 지연손해금을 일할 계산하고, 소가별 민사소송 인지대(전자소송 10% 감액)와 송달료(1회분 5,640원)를 계산합니다. 청구 내용을 넣으면 내용증명 초안을 바로 복사·인쇄·저장할 수 있습니다.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "featureList": [
+        "민법 5%·상법 6%·소송촉진법 12% 및 약정이율 지연손해금 일할 계산",
+        "소송 전·소송 후 이율 구간 분할 계산",
+        "소가별 민사소송 인지대와 전자소송 10% 감액",
+        "사건 종류별 송달료(5,640원 × 회분 × 당사자 수)",
+        "내용증명 초안 자동 생성·복사·인쇄·텍스트 저장"
+      ],
+      "isAccessibleForFree": true
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "지연이자는 몇 퍼센트로 계산하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "약정이율이 있으면 그 이율, 없으면 민사 채무는 연 5%(민법 제379조), 상행위로 생긴 채무는 연 6%(상법 제54조)입니다. 소송을 내어 소장이 송달된 다음 날부터는 연 12%(소송촉진 등에 관한 특례법 제3조)가 적용됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "인지대는 어떻게 계산하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "소가 1천만 원 미만은 0.5%, 1천만~1억 원은 0.45%+5,000원, 1억~10억 원은 0.4%+55,000원, 10억 원 이상은 0.35%+555,000원입니다. 1,000원 미만이면 1,000원으로 하고 100원 미만은 버립니다. 전자소송은 10분의 9만 냅니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "송달료는 얼마인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "2026년 7월 1일부터 1회분 5,640원입니다. 민사 1심 단독·합의 사건은 당사자 수 × 15회분, 소액사건은 10회분, 항소 12회분, 상고 8회분을 예납합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "내용증명은 법적 효력이 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "내용증명 자체가 권리를 발생시키지는 않지만, 상대방이 언제 어떤 내용을 받았는지 우편 증명으로 남겨 소멸시효 중단·이행 청구의 증거가 됩니다. 이 사이트의 초안은 참고용이며, 중요한 사건은 전문가 확인을 받으세요."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "yunhaer 도구 모음",
+          "item": "https://yunhaer.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "채권·소송 계산기",
+          "item": "https://yunhaer.github.io/legal-claims-kit/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+  *,*::before,*::after{ box-sizing:border-box; }
+  :root{
+    --bg:#f4f6fb;
+    --bg-grad-1:#e8efff;
+    --bg-grad-2:#f7f9fd;
+    --card:#ffffff;
+    --card-soft:#f8fafc;
+    --text:#0f172a;
+    --text-soft:#334155;
+    --muted:#64748b;
+    --border:#e2e8f0;
+    --border-strong:#cbd5e1;
+    --primary:#2563eb;
+    --primary-dark:#1d4ed8;
+    --primary-soft:#eaf1ff;
+    --up:#dc2626;
+    --down:#2563eb;
+    --ok:#059669;
+    --ok-soft:#e7f7f0;
+    --warn:#b45309;
+    --warn-soft:#fff5e6;
+    --danger:#dc2626;
+    --danger-soft:#fdecec;
+    --shadow:0 1px 2px rgba(15,23,42,.06), 0 12px 28px -12px rgba(15,23,42,.18);
+    --radius:18px;
+    --field:#ffffff;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#080e1a;
+      --bg-grad-1:#0e1a30;
+      --bg-grad-2:#080e1a;
+      --card:#111b2e;
+      --card-soft:#0d1626;
+      --text:#e8eefb;
+      --text-soft:#c8d4e8;
+      --muted:#94a7c4;
+      --border:#233149;
+      --border-strong:#33455f;
+      --primary:#60a5fa;
+      --primary-dark:#3b82f6;
+      --primary-soft:#152540;
+      --up:#f87171;
+      --down:#60a5fa;
+      --ok:#34d399;
+      --ok-soft:#0f2b22;
+      --warn:#fbbf24;
+      --warn-soft:#2a2110;
+      --danger:#f87171;
+      --danger-soft:#2a1414;
+      --shadow:0 1px 2px rgba(0,0,0,.4), 0 18px 40px -18px rgba(0,0,0,.7);
+      --field:#0c1524;
+    }
+  }
+  html{ -webkit-text-size-adjust:100%; scroll-behavior:smooth; }
+  body{
+    margin:0;
+    font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",system-ui,"Segoe UI",Roboto,sans-serif;
+    background:
+      radial-gradient(1200px 520px at 50% -260px, var(--bg-grad-1) 0%, transparent 70%),
+      linear-gradient(180deg, var(--bg-grad-2), var(--bg) 320px);
+    color:var(--text);
+    line-height:1.6;
+    font-size:16px;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{ color:var(--primary); text-decoration:none; }
+  a:hover{ text-decoration:underline; }
+  .wrap{ width:100%; max-width:1080px; margin:0 auto; padding:0 16px; }
+
+  /* ── 헤더 ── */
+  .site-header{
+    position:sticky; top:0; z-index:30;
+    background:var(--bg);
+    background:color-mix(in srgb, var(--bg) 82%, transparent);
+    backdrop-filter:saturate(160%) blur(12px);
+    -webkit-backdrop-filter:saturate(160%) blur(12px);
+    border-bottom:1px solid var(--border);
+  }
+  .header-inner{ display:flex; align-items:center; justify-content:space-between; gap:12px; height:58px; }
+  .brand{ display:flex; align-items:center; gap:8px; font-weight:800; color:var(--text); font-size:1.02rem; letter-spacing:-.02em; }
+  .brand:hover{ text-decoration:none; }
+  .brand .mark{
+    width:28px; height:28px; border-radius:9px; display:grid; place-items:center;
+    background:linear-gradient(140deg,var(--primary),var(--primary-dark)); color:#fff; font-size:15px;
+  }
+  .header-note{ font-size:.8rem; color:var(--muted); white-space:nowrap; }
+  @media (max-width:520px){ .header-note{ display:none; } }
+
+  /* ── 히어로 ── */
+  .hero{ padding:34px 0 10px; text-align:center; }
+  .hero h1{
+    margin:0 0 10px; font-size:clamp(1.45rem, 4.6vw, 2.15rem); line-height:1.32;
+    letter-spacing:-.035em; font-weight:800;
+  }
+  .hero h1 .accent{
+    background:linear-gradient(95deg,var(--primary),#7c3aed);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .hero p{ margin:0 auto; max-width:660px; color:var(--muted); font-size:.95rem; }
+  .badges{ display:flex; flex-wrap:wrap; gap:6px; justify-content:center; margin-top:14px; list-style:none; padding:0; }
+  .badges li{
+    font-size:.76rem; font-weight:600; color:var(--text-soft);
+    background:var(--card); border:1px solid var(--border); border-radius:999px; padding:4px 10px;
+  }
+
+  /* ── 광고 자리 ── */
+  .ad-slot{
+    margin:20px 0; min-height:96px; display:flex; flex-direction:column; gap:2px;
+    align-items:center; justify-content:center; text-align:center;
+    border:1px dashed var(--border-strong); border-radius:14px;
+    background:var(--card-soft); color:var(--muted);
+  }
+  .ad-slot span{ font-size:.82rem; font-weight:700; opacity:.75; }
+  .ad-slot small{ font-size:.7rem; opacity:.6; }
+  .ad-slot--inline{ min-height:250px; }
+  @media (max-width:640px){ .ad-slot--inline{ min-height:200px; } }
+
+  /* ── 탭 ── */
+  .tabs{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:6px;
+    background:var(--card); border:1px solid var(--border); border-radius:16px;
+    padding:6px; box-shadow:var(--shadow); margin:22px 0 18px;
+  }
+  .tabs--2{ grid-template-columns:repeat(2,1fr); }
+  .tabs button{
+    appearance:none; border:0; cursor:pointer; font:inherit; font-weight:700; font-size:.9rem;
+    color:var(--muted); background:transparent; border-radius:11px; padding:11px 6px;
+    transition:background .18s ease, color .18s ease, transform .12s ease;
+    display:flex; flex-direction:column; align-items:center; gap:2px; line-height:1.25;
+    letter-spacing:-.02em;
+  }
+  .tabs button small{ font-size:.7rem; font-weight:500; opacity:.75; }
+  .tabs button:hover{ color:var(--text); background:var(--card-soft); }
+  .tabs button[aria-selected="true"]{
+    color:#fff; background:linear-gradient(140deg,var(--primary),var(--primary-dark));
+    box-shadow:0 8px 20px -10px var(--primary);
+  }
+  .tabs button[aria-selected="true"] small{ opacity:.9; }
+
+  /* ── 카드 & 레이아웃 ── */
+  .panel{ display:none; }
+  .panel.is-active{ display:block; animation:fade .22s ease both; }
+  @keyframes fade{ from{ opacity:0; transform:translateY(6px); } to{ opacity:1; transform:none; } }
+  .calc{ display:grid; grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr); gap:16px; align-items:start; }
+  @media (max-width:880px){ .calc{ grid-template-columns:1fr; } }
+  .card{
+    background:var(--card); border:1px solid var(--border); border-radius:var(--radius);
+    padding:20px; box-shadow:var(--shadow);
+  }
+  .card--result{ position:sticky; top:72px; }
+  @media (max-width:880px){ .card--result{ position:static; } }
+  .card h2{ margin:0 0 4px; font-size:1.02rem; letter-spacing:-.03em; font-weight:800; }
+  .card h2 .num{
+    display:inline-grid; place-items:center; width:22px; height:22px; border-radius:7px;
+    background:var(--primary-soft); color:var(--primary); font-size:.76rem; margin-right:7px;
+    vertical-align:2px;
+  }
+  .card .sub{ margin:0 0 16px; font-size:.82rem; color:var(--muted); }
+
+  /* ── 입력 필드 ── */
+  .fields{ display:grid; gap:12px; }
+  .fields--2{ grid-template-columns:1fr 1fr; }
+  .fields--3{ grid-template-columns:repeat(3,1fr); }
+  @media (max-width:520px){ .fields--2,.fields--3{ grid-template-columns:1fr; } }
+  .field{ display:block; }
+  .field > .field-label{
+    display:flex; align-items:center; gap:5px; margin-bottom:6px;
+    font-size:.82rem; font-weight:700; color:var(--text-soft);
+  }
+  .field .hint{ font-size:.72rem; font-weight:500; color:var(--muted); }
+  .input-wrap{ position:relative; display:flex; align-items:center; }
+  .input-wrap input{
+    width:100%; font:inherit; font-weight:700; font-size:1rem; color:var(--text);
+    background:var(--field); border:1.5px solid var(--border); border-radius:12px;
+    padding:12px 40px 12px 13px; transition:border-color .15s ease, box-shadow .15s ease;
+    font-variant-numeric:tabular-nums;
+  }
+  .input-wrap input::-webkit-outer-spin-button,
+  .input-wrap input::-webkit-inner-spin-button{ -webkit-appearance:none; margin:0; }
+  .input-wrap input:hover{ border-color:var(--border-strong); }
+  .input-wrap input:focus{
+    outline:none; border-color:var(--primary);
+    box-shadow:0 0 0 4px rgba(37,99,235,.16);
+    box-shadow:0 0 0 4px color-mix(in srgb, var(--primary) 16%, transparent);
+  }
+  .input-wrap .unit{
+    position:absolute; right:13px; font-size:.82rem; font-weight:700; color:var(--muted);
+    pointer-events:none;
+  }
+  .input-wrap input:disabled{ background:var(--card-soft); color:var(--muted); }
+  .input-wrap input[type="date"]{ padding-right:12px; font-size:.92rem; }
+  input[type="text"].plain, textarea{
+    width:100%; font:inherit; font-size:.95rem; color:var(--text);
+    background:var(--field); border:1.5px solid var(--border); border-radius:12px; padding:11px 13px;
+  }
+  textarea{ resize:vertical; min-height:76px; line-height:1.6; }
+  input[type="text"].plain:focus, textarea:focus{ outline:none; border-color:var(--primary); box-shadow:0 0 0 4px color-mix(in srgb, var(--primary) 16%, transparent); }
+  select{
+    width:100%; font:inherit; font-weight:700; font-size:.95rem; color:var(--text);
+    background:var(--field); border:1.5px solid var(--border); border-radius:12px; padding:12px 13px;
+    appearance:none; cursor:pointer;
+    background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);
+    background-position:calc(100% - 18px) 52%, calc(100% - 13px) 52%;
+    background-size:5px 5px,5px 5px; background-repeat:no-repeat;
+  }
+  select:focus{ outline:none; border-color:var(--primary); box-shadow:0 0 0 4px color-mix(in srgb, var(--primary) 16%, transparent); }
+
+  /* ── 세그먼트 ── */
+  .segment{ display:inline-flex; background:var(--card-soft); border:1px solid var(--border); border-radius:11px; padding:3px; gap:3px; flex-wrap:wrap; }
+  .segment button{
+    appearance:none; border:0; cursor:pointer; font:inherit; font-size:.8rem; font-weight:700;
+    color:var(--muted); background:transparent; padding:7px 12px; border-radius:8px; white-space:nowrap;
+  }
+  .segment button[aria-pressed="true"]{ background:var(--card); color:var(--primary); box-shadow:0 1px 3px rgba(15,23,42,.14); }
+  @media (prefers-color-scheme: dark){ .segment button[aria-pressed="true"]{ background:var(--primary-soft); } }
+  .seg-row{ display:flex; flex-wrap:wrap; align-items:center; gap:8px; justify-content:space-between; margin-bottom:14px; }
+  .seg-row .seg-label{ font-size:.8rem; font-weight:700; color:var(--muted); }
+
+  /* ── 체크박스 ── */
+  .check{
+    display:flex; align-items:flex-start; gap:9px; padding:10px 12px; border:1.5px solid var(--border);
+    border-radius:12px; background:var(--field); cursor:pointer; font-size:.85rem; font-weight:600; color:var(--text-soft);
+  }
+  .check input{ appearance:none; width:18px; height:18px; flex:0 0 18px; margin:2px 0 0; border:1.5px solid var(--border-strong);
+    border-radius:6px; background:var(--card); cursor:pointer; display:grid; place-items:center; transition:all .15s ease; }
+  .check input:checked{ background:var(--primary); border-color:var(--primary); }
+  .check input:checked::after{ content:""; width:9px; height:5px; border-left:2px solid #fff; border-bottom:2px solid #fff; transform:rotate(-45deg) translateY(-1px); }
+  .check:has(input:checked){ border-color:color-mix(in srgb,var(--primary) 45%, var(--border)); background:var(--primary-soft); }
+  .check small{ display:block; font-size:.74rem; font-weight:500; color:var(--muted); margin-top:2px; }
+
+  .btn{
+    appearance:none; cursor:pointer; font:inherit; font-weight:700; font-size:.86rem;
+    border-radius:11px; padding:11px 15px; border:1.5px solid var(--border);
+    background:var(--card); color:var(--text-soft); transition:all .15s ease;
+    display:inline-flex; align-items:center; justify-content:center; gap:6px;
+  }
+  .btn:hover{ border-color:var(--border-strong); background:var(--card-soft); color:var(--text); }
+  .btn--dashed{ border-style:dashed; width:100%; margin-top:10px; color:var(--primary); border-color:color-mix(in srgb,var(--primary) 38%, var(--border)); }
+  .btn--primary{ background:linear-gradient(140deg,var(--primary),var(--primary-dark)); border-color:transparent; color:#fff; }
+  .btn--primary:hover{ filter:brightness(1.06); color:#fff; }
+  .btn--sm{ padding:8px 12px; font-size:.8rem; }
+  .btn-row{ display:flex; gap:8px; margin-top:14px; flex-wrap:wrap; }
+  .btn-row .btn{ flex:1; min-width:120px; }
+
+  /* ── 결과 ── */
+  .big{
+    background:linear-gradient(150deg, var(--primary-soft), var(--card) 62%);
+    background:linear-gradient(150deg, color-mix(in srgb,var(--primary) 12%, var(--card)), var(--card) 62%);
+    border:1px solid var(--border);
+    border:1px solid color-mix(in srgb,var(--primary) 22%, var(--border));
+    border-radius:15px; padding:16px 16px 14px; margin-bottom:14px;
+  }
+  .big .big-label{ display:block; font-size:.8rem; font-weight:700; color:var(--muted); margin-bottom:2px; }
+  .big strong{ display:block; font-size:clamp(1.6rem,6vw,2.1rem); font-weight:800; letter-spacing:-.04em; line-height:1.2; font-variant-numeric:tabular-nums; }
+  .big .chip{
+    display:inline-block; margin-top:8px; font-size:.78rem; font-weight:800; border-radius:999px; padding:3px 10px;
+    background:var(--card); border:1px solid var(--border); color:var(--muted); font-variant-numeric:tabular-nums;
+  }
+  .rows{ display:grid; }
+  .row{
+    display:flex; align-items:baseline; justify-content:space-between; gap:10px;
+    padding:9px 0; border-bottom:1px dashed var(--border); font-size:.88rem;
+  }
+  .row:last-child{ border-bottom:0; }
+  .row dt, .row .k{ color:var(--muted); font-weight:600; }
+  .row dd, .row .v{ margin:0; font-weight:800; font-variant-numeric:tabular-nums; text-align:right; letter-spacing:-.01em; }
+  .row--hl{ background:var(--primary-soft); margin:6px -10px; padding:11px 10px; border-radius:10px; border-bottom:0; }
+  .row--hl .k{ color:var(--primary); font-weight:800; }
+  .up{ color:var(--up) !important; }
+  .down{ color:var(--down) !important; }
+  .zero{ color:var(--muted) !important; }
+  .ok{ color:var(--ok) !important; }
+  .warn{ color:var(--warn) !important; }
+  .danger{ color:var(--danger) !important; }
+  .note{
+    margin-top:12px; font-size:.76rem; color:var(--muted);
+    background:var(--card-soft); border:1px solid var(--border); border-radius:11px; padding:10px 12px;
+  }
+  .note strong{ color:var(--text-soft); }
+  .note.warn{ border-color:color-mix(in srgb,var(--warn) 34%, var(--border)); background:var(--warn-soft); color:var(--text-soft); }
+  .note.danger{ border-color:color-mix(in srgb,var(--danger) 34%, var(--border)); background:var(--danger-soft); color:var(--text-soft); }
+  .note.ok{ border-color:color-mix(in srgb,var(--ok) 34%, var(--border)); background:var(--ok-soft); color:var(--text-soft); }
+
+  /* ── 상태 배지 ── */
+  .status{
+    display:flex; align-items:center; gap:10px; border-radius:14px; padding:13px 15px; margin-bottom:14px;
+    border:1px solid var(--border); background:var(--card-soft); font-weight:800; letter-spacing:-.02em;
+  }
+  .status .dot{ width:11px; height:11px; border-radius:50%; background:var(--muted); flex:0 0 11px; }
+  .status small{ display:block; font-size:.76rem; font-weight:600; color:var(--muted); letter-spacing:0; }
+  .status--ok{ background:var(--ok-soft); border-color:color-mix(in srgb,var(--ok) 30%, var(--border)); color:var(--ok); }
+  .status--ok .dot{ background:var(--ok); }
+  .status--warn{ background:var(--warn-soft); border-color:color-mix(in srgb,var(--warn) 30%, var(--border)); color:var(--warn); }
+  .status--warn .dot{ background:var(--warn); }
+  .status--danger{ background:var(--danger-soft); border-color:color-mix(in srgb,var(--danger) 32%, var(--border)); color:var(--danger); }
+  .status--danger .dot{ background:var(--danger); }
+
+  /* ── 결과 표 ── */
+  .table-wrap{ margin-top:14px; overflow-x:auto; border:1px solid var(--border); border-radius:12px; }
+  table{ width:100%; border-collapse:collapse; font-size:.8rem; font-variant-numeric:tabular-nums; }
+  caption{ caption-side:top; text-align:left; font-size:.76rem; font-weight:700; color:var(--muted); padding:8px 10px; background:var(--card-soft); border-bottom:1px solid var(--border); }
+  th, td{ padding:8px 10px; text-align:right; white-space:nowrap; border-bottom:1px solid var(--border); }
+  th{ font-size:.72rem; color:var(--muted); font-weight:700; background:var(--card-soft); }
+  th:first-child, td:first-child{ text-align:left; }
+  tr:last-child td{ border-bottom:0; }
+  tr.is-total td{ font-weight:800; background:color-mix(in srgb,var(--primary) 6%, transparent); }
+  tr.is-mark td{ background:var(--warn-soft); font-weight:800; }
+  td.wrap-cell{ white-space:normal; min-width:150px; }
+
+  /* ── 차트 ── */
+  .chart{ margin-top:14px; }
+  .chart svg{ width:100%; height:auto; display:block; overflow:visible; }
+  .chart figcaption{ font-size:.74rem; color:var(--muted); margin-top:6px; }
+  .legend{ display:flex; flex-wrap:wrap; gap:10px; margin-top:8px; font-size:.74rem; color:var(--muted); }
+  .legend i{ display:inline-block; width:9px; height:9px; border-radius:3px; margin-right:4px; }
+
+  /* ── 점수 게이지 ── */
+  .score{
+    display:flex; align-items:center; gap:14px; border:1px solid var(--border); border-radius:15px;
+    padding:14px 16px; background:var(--card-soft); margin-bottom:14px;
+  }
+  .score .num{ font-size:2rem; font-weight:800; letter-spacing:-.04em; line-height:1; font-variant-numeric:tabular-nums; }
+  .score .num small{ font-size:.8rem; font-weight:700; color:var(--muted); letter-spacing:0; }
+  .score .meta{ flex:1; min-width:0; }
+  .score .meta b{ display:block; font-size:.86rem; }
+  .score .meta span{ font-size:.76rem; color:var(--muted); }
+  .meter{ height:8px; border-radius:999px; background:var(--border); overflow:hidden; margin-top:7px; }
+  .meter > i{ display:block; height:100%; border-radius:999px; background:linear-gradient(90deg,var(--ok),var(--warn),var(--danger)); width:0; transition:width .25s ease; }
+
+  /* ── 리스크 항목 ── */
+  .items{ display:grid; gap:8px; margin-top:12px; }
+  .item{
+    border:1px solid var(--border); border-radius:12px; padding:11px 13px; background:var(--card-soft);
+    display:grid; gap:3px;
+  }
+  .item .head{ display:flex; align-items:center; justify-content:space-between; gap:8px; }
+  .item .head b{ font-size:.85rem; letter-spacing:-.01em; }
+  .item .desc{ font-size:.76rem; color:var(--muted); }
+  .item .num{ font-size:.78rem; font-weight:800; font-variant-numeric:tabular-nums; }
+  .tag{
+    font-size:.7rem; font-weight:800; border-radius:999px; padding:2px 9px; white-space:nowrap;
+    background:var(--card); border:1px solid var(--border); color:var(--muted);
+  }
+  .tag--danger{ background:var(--danger-soft); color:var(--danger); border-color:color-mix(in srgb,var(--danger) 32%, var(--border)); }
+  .tag--warn{ background:var(--warn-soft); color:var(--warn); border-color:color-mix(in srgb,var(--warn) 32%, var(--border)); }
+  .tag--ok{ background:var(--ok-soft); color:var(--ok); border-color:color-mix(in srgb,var(--ok) 30%, var(--border)); }
+
+  /* ── 프리셋 ── */
+  .presets{ display:flex; flex-wrap:wrap; gap:7px; margin:0 0 16px; }
+  .presets button{
+    appearance:none; cursor:pointer; font:inherit; font-size:.78rem; font-weight:700;
+    border:1.5px solid var(--border); background:var(--card); color:var(--text-soft);
+    border-radius:999px; padding:7px 12px;
+  }
+  .presets button:hover{ border-color:var(--primary); color:var(--primary); }
+
+  /* ── 모달 ── */
+  .modal{
+    position:fixed; inset:0; z-index:80; display:none; place-items:center; padding:16px;
+    background:rgba(8,14,26,.55); backdrop-filter:blur(3px);
+  }
+  .modal.is-open{ display:grid; }
+  .modal .sheet{
+    background:var(--card); border:1px solid var(--border); border-radius:18px; box-shadow:var(--shadow);
+    width:100%; max-width:720px; max-height:86vh; display:flex; flex-direction:column; overflow:hidden;
+  }
+  .modal .sheet header{ display:flex; align-items:center; justify-content:space-between; gap:10px; padding:14px 16px; border-bottom:1px solid var(--border); }
+  .modal .sheet header strong{ font-size:.95rem; }
+  .modal .sheet .body{ padding:16px; overflow:auto; }
+  .modal .sheet footer{ padding:12px 16px; border-top:1px solid var(--border); display:flex; gap:8px; justify-content:flex-end; flex-wrap:wrap; }
+  .draft{
+    white-space:pre-wrap; word-break:break-word; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    font-size:.8rem; line-height:1.75; background:var(--card-soft); border:1px solid var(--border);
+    border-radius:12px; padding:16px; margin:0; color:var(--text-soft);
+  }
+
+  /* ── 안내/FAQ ── */
+  .prose{ margin-top:16px; }
+  .prose h2{ font-size:1.05rem; margin:0 0 10px; letter-spacing:-.03em; }
+  .prose h3{ font-size:.92rem; margin:18px 0 6px; }
+  .prose p, .prose li{ font-size:.87rem; color:var(--text-soft); }
+  .prose ol, .prose ul{ padding-left:20px; margin:8px 0; }
+  .prose li{ margin:4px 0; }
+  .formula{
+    display:block; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    font-size:.8rem; background:var(--card-soft); border:1px solid var(--border);
+    border-radius:10px; padding:11px 13px; margin:8px 0; color:var(--text-soft);
+    overflow-x:auto; white-space:nowrap;
+  }
+  details{
+    border:1px solid var(--border); border-radius:12px; padding:0; margin:8px 0;
+    background:var(--card-soft); overflow:hidden;
+  }
+  details summary{
+    cursor:pointer; padding:12px 14px; font-size:.87rem; font-weight:700; color:var(--text);
+    list-style:none; display:flex; justify-content:space-between; align-items:center; gap:10px;
+  }
+  details summary::-webkit-details-marker{ display:none; }
+  details summary::after{ content:"+"; font-weight:800; color:var(--primary); font-size:1rem; }
+  details[open] summary::after{ content:"−"; }
+  details .body{ padding:0 14px 13px; font-size:.84rem; color:var(--text-soft); }
+  details .body p{ margin:0 0 8px; }
+
+  /* ── 푸터 ── */
+  .site-footer{
+    margin-top:28px; padding:22px 0 34px; border-top:1px solid var(--border);
+    color:var(--muted); font-size:.78rem;
+  }
+  .site-footer .disclaimer{
+    background:var(--card); border:1px solid var(--border); border-radius:13px;
+    padding:13px 15px; margin-bottom:12px; line-height:1.65;
+  }
+  .site-footer .disclaimer strong{ color:var(--text-soft); }
+  .site-footer .meta{ display:flex; flex-wrap:wrap; gap:6px 14px; justify-content:space-between; }
+  .site-footer .links{ line-height:2; }
+  .skip{ position:absolute; left:-9999px; }
+  .skip:focus{ left:8px; top:8px; background:var(--card); padding:8px 12px; border-radius:8px; z-index:99; }
+  :focus-visible{ outline:2px solid var(--primary); outline-offset:2px; }
+  @media print{
+    .tabs,.ad-slot,.site-header,.presets{ display:none !important; }
+    .panel{ display:block !important; }
+    body{ background:#fff; }
+    .card{ box-shadow:none; border-color:#ccc; }
+    body.printing > :not(.modal){ display:none !important; }
+    body.printing .modal{ position:static; display:block; background:#fff; padding:0; }
+    body.printing .modal .sheet{ max-height:none; max-width:100%; border:0; box-shadow:none; border-radius:0; }
+    body.printing .modal .sheet header,
+    body.printing .modal .sheet footer{ display:none !important; }
+    body.printing .modal .sheet .body{ overflow:visible; padding:0; }
+    body.printing .draft{ border:0; background:#fff; font-size:11pt; line-height:1.9; white-space:pre-wrap; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#calc">계산기로 바로 가기</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="./"><span class="mark" aria-hidden="true">⚖️</span>채권·소송 계산기</a>
+    <span class="header-note">2026년 기준 · 서버 전송 없음</span>
+  </div>
+</header>
+
+<main class="wrap" id="calc">
+  <section class="hero">
+    <h1>지연이자부터 <span class="accent">내용증명</span>까지 한 화면에서</h1>
+    <p>미수금 지연손해금을 법정이율로 일할 계산하고, 소가에 따른 인지대와 송달료를 확인한 뒤, 내용증명 초안을 바로 복사·인쇄·저장하세요.</p>
+    <ul class="badges">
+      <li>✅ 민법 5% · 상법 6% · 소송촉진법 12%</li>
+      <li>✅ 전자소송 인지대 10% 감액</li>
+      <li>✅ 송달료 1회분 5,640원</li>
+      <li>✅ 초안 복사 · 인쇄 · TXT 저장</li>
+    </ul>
+  </section>
+
+  <div class="tabs" role="tablist" aria-label="도구 종류">
+    <button role="tab" id="tab-interest" aria-controls="panel-interest" aria-selected="true" data-tab="interest">
+      지연이자<small>법정이율 계산</small>
+    </button>
+    <button role="tab" id="tab-fee" aria-controls="panel-fee" aria-selected="false" data-tab="fee">
+      인지대 · 송달료<small>소송 비용</small>
+    </button>
+    <button role="tab" id="tab-letter" aria-controls="panel-letter" aria-selected="false" data-tab="letter">
+      내용증명<small>초안 생성</small>
+    </button>
+  </div>
+
+  <!-- ══════════ 1. 지연이자 ══════════ -->
+  <section class="panel is-active" id="panel-interest" role="tabpanel" aria-labelledby="tab-interest" tabindex="0">
+    <div class="calc">
+      <div class="card">
+        <h2><span class="num">1</span>채권 정보</h2>
+        <p class="sub">갚기로 한 날 다음 날부터 계산합니다.</p>
+
+        <div class="fields">
+          <label class="field">
+            <span class="field-label">원금</span>
+            <span class="input-wrap"><input id="in-principal" data-num inputmode="numeric" value="10000000" autocomplete="off"><span class="unit">원</span></span>
+          </label>
+        </div>
+        <div class="fields fields--2" style="margin-top:12px;">
+          <label class="field">
+            <span class="field-label">기산일 <span class="hint">지체 시작일</span></span>
+            <span class="input-wrap"><input type="date" id="in-start" value="2026-01-01"></span>
+          </label>
+          <label class="field">
+            <span class="field-label">종료일</span>
+            <span class="input-wrap"><input type="date" id="in-end" value="2026-12-17"></span>
+          </label>
+        </div>
+
+        <div class="fields" style="margin-top:12px;">
+          <label class="field">
+            <span class="field-label">이율</span>
+            <select id="sel-rate">
+              <option value="0.05" selected>민법상 법정이율 연 5% (민사 채무)</option>
+              <option value="0.06">상법상 법정이율 연 6% (상행위)</option>
+              <option value="0.12">소송촉진법상 연 12% (소장 송달 다음 날부터)</option>
+              <option value="custom">약정이율 직접 입력</option>
+            </select>
+          </label>
+          <label class="field" id="wrap-custom-rate" hidden>
+            <span class="field-label">약정이율 <span class="hint">연 % · 이자제한법 상한 20%</span></span>
+            <span class="input-wrap"><input id="in-custom-rate" inputmode="decimal" value="10" autocomplete="off"><span class="unit">%</span></span>
+          </label>
+        </div>
+
+        <div class="fields" style="margin-top:12px;gap:8px;">
+          <label class="check">
+            <input type="checkbox" id="chk-include-end">
+            <span>종료일까지 이자에 포함
+              <small>기본은 종료일 전날까지(종료일 − 기산일) 계산합니다.</small>
+            </span>
+          </label>
+          <label class="check">
+            <input type="checkbox" id="chk-split">
+            <span>소송 전·후 이율을 나눠 계산
+              <small>소장이 송달된 다음 날부터 연 12%가 적용됩니다.</small>
+            </span>
+          </label>
+        </div>
+
+        <div class="fields fields--2" id="wrap-split" style="margin-top:12px;" hidden>
+          <label class="field">
+            <span class="field-label">소장 송달일</span>
+            <span class="input-wrap"><input type="date" id="in-served" value="2026-06-30"></span>
+          </label>
+          <label class="field">
+            <span class="field-label">송달 전 이율 <span class="hint">보통 5% 또는 6%</span></span>
+            <span class="input-wrap"><input id="in-pre-rate" inputmode="decimal" value="5" autocomplete="off"><span class="unit">%</span></span>
+          </label>
+        </div>
+      </div>
+
+      <div class="card card--result">
+        <h2><span class="num">2</span>계산 결과</h2>
+        <p class="sub">원리금과 일할 계산 내역입니다.</p>
+
+        <div class="big">
+          <span class="big-label">지연손해금</span>
+          <strong id="out-interest">—</strong>
+          <span class="chip" id="out-interest-days">—</span>
+        </div>
+
+        <dl class="rows">
+          <div class="row"><dt class="k">원금</dt><dd class="v" id="out-principal">—</dd></div>
+          <div class="row"><dt class="k">적용 이율</dt><dd class="v" id="out-rate">—</dd></div>
+          <div class="row"><dt class="k">일당 이자</dt><dd class="v" id="out-daily">—</dd></div>
+          <div class="row row--hl"><dt class="k">원리금 합계</dt><dd class="v" id="out-total">—</dd></div>
+        </dl>
+
+        <div class="table-wrap">
+          <table>
+            <caption>구간별 계산</caption>
+            <thead><tr><th scope="col">구간</th><th scope="col">일수</th><th scope="col">이율</th><th scope="col">이자</th></tr></thead>
+            <tbody id="out-interest-table"></tbody>
+          </table>
+        </div>
+        <p class="note" id="out-interest-note">—</p>
+        <div class="note warn" id="out-rate-warn" hidden></div>
+        <div class="btn-row">
+          <button type="button" class="btn" id="btn-copy-interest">계산 결과 복사</button>
+          <button type="button" class="btn" id="btn-to-letter">내용증명에 반영</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ 2. 인지대 · 송달료 ══════════ -->
+  <section class="panel" id="panel-fee" role="tabpanel" aria-labelledby="tab-fee" tabindex="0">
+    <div class="calc">
+      <div class="card">
+        <h2><span class="num">1</span>사건 정보</h2>
+        <p class="sub">청구금액(소가)과 당사자 수를 넣어 주세요.</p>
+
+        <div class="fields">
+          <label class="field">
+            <span class="field-label">소가 (청구금액)</span>
+            <span class="input-wrap"><input id="in-claim" data-num inputmode="numeric" value="20000000" autocomplete="off"><span class="unit">원</span></span>
+          </label>
+        </div>
+        <div class="fields fields--2" style="margin-top:12px;">
+          <label class="field">
+            <span class="field-label">심급</span>
+            <select id="sel-instance">
+              <option value="1" selected>1심 (소장)</option>
+              <option value="appeal">항소심 (1.5배)</option>
+              <option value="supreme">상고심 (2배)</option>
+            </select>
+          </label>
+          <label class="field">
+            <span class="field-label">사건 종류</span>
+            <select id="sel-case">
+              <option value="auto" selected>자동 (소가 기준)</option>
+              <option value="small">소액사건 (10회분)</option>
+              <option value="single">단독사건 (15회분)</option>
+              <option value="panel">합의사건 (15회분)</option>
+              <option value="appeal">항소사건 (12회분)</option>
+              <option value="supreme">상고사건 (8회분)</option>
+              <option value="payment">지급명령 (6회분)</option>
+            </select>
+          </label>
+          <label class="field">
+            <span class="field-label">당사자 수 <span class="hint">원고+피고</span></span>
+            <span class="input-wrap"><input id="in-parties" inputmode="numeric" value="2" autocomplete="off"><span class="unit">명</span></span>
+          </label>
+          <label class="field">
+            <span class="field-label">접수 방식</span>
+            <select id="sel-filing">
+              <option value="paper" selected>방문·우편 접수</option>
+              <option value="electronic">전자소송 (인지 10% 감액)</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="fields" style="margin-top:12px;gap:8px;">
+          <label class="check">
+            <input type="checkbox" id="chk-payment">
+            <span>지급명령 신청 (인지대 10분의 1)
+              <small>상대가 이의하면 소송으로 넘어가 차액을 내야 합니다.</small>
+            </span>
+          </label>
+          <label class="check">
+            <input type="checkbox" id="chk-own-share" checked>
+            <span>전자소송에서 내 송달료 몫 제외
+              <small>전자소송 등록사용자는 6회분 초과 사건에서 자기 몫을 내지 않습니다.</small>
+            </span>
+          </label>
+        </div>
+      </div>
+
+      <div class="card card--result">
+        <h2><span class="num">2</span>예상 비용</h2>
+        <p class="sub">접수할 때 미리 내는 금액입니다.</p>
+
+        <div class="big">
+          <span class="big-label">인지대 + 송달료</span>
+          <strong id="out-fee-total">—</strong>
+          <span class="chip" id="out-fee-case">—</span>
+        </div>
+
+        <dl class="rows">
+          <div class="row"><dt class="k">인지대</dt><dd class="v" id="out-stamp">—</dd></div>
+          <div class="row"><dt class="k">적용 구간</dt><dd class="v" id="out-stamp-bracket">—</dd></div>
+          <div class="row"><dt class="k">산식</dt><dd class="v" id="out-stamp-formula">—</dd></div>
+          <div class="row"><dt class="k">감액 반영</dt><dd class="v" id="out-stamp-discount">—</dd></div>
+          <div class="row"><dt class="k">송달료</dt><dd class="v" id="out-delivery">—</dd></div>
+          <div class="row"><dt class="k">송달료 산출</dt><dd class="v" id="out-delivery-formula">—</dd></div>
+          <div class="row row--hl"><dt class="k">합계</dt><dd class="v" id="out-fee-sum">—</dd></div>
+        </dl>
+
+        <p class="note" id="out-fee-note">—</p>
+        <div class="btn-row">
+          <button type="button" class="btn" id="btn-copy-fee">비용 내역 복사</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ 3. 내용증명 ══════════ -->
+  <section class="panel" id="panel-letter" role="tabpanel" aria-labelledby="tab-letter" tabindex="0">
+    <div class="calc">
+      <div class="card">
+        <h2><span class="num">1</span>당사자 정보</h2>
+        <p class="sub">발신인과 수신인을 정확히 적어 주세요.</p>
+
+        <div class="fields fields--2">
+          <label class="field">
+            <span class="field-label">발신인 성명</span>
+            <span class="input-wrap"><input type="text" class="plain" id="lt-sender" placeholder="홍길동" autocomplete="off"></span>
+          </label>
+          <label class="field">
+            <span class="field-label">발신인 연락처</span>
+            <span class="input-wrap"><input type="text" class="plain" id="lt-sender-tel" placeholder="010-0000-0000" autocomplete="off"></span>
+          </label>
+        </div>
+        <div class="fields" style="margin-top:12px;">
+          <label class="field">
+            <span class="field-label">발신인 주소</span>
+            <span class="input-wrap"><input type="text" class="plain" id="lt-sender-addr" placeholder="서울특별시 …" autocomplete="off"></span>
+          </label>
+        </div>
+
+        <div class="fields fields--2" style="margin-top:12px;">
+          <label class="field">
+            <span class="field-label">수신인 성명</span>
+            <span class="input-wrap"><input type="text" class="plain" id="lt-receiver" placeholder="김상대" autocomplete="off"></span>
+          </label>
+          <label class="field">
+            <span class="field-label">수신인 주소</span>
+            <span class="input-wrap"><input type="text" class="plain" id="lt-receiver-addr" placeholder="부산광역시 …" autocomplete="off"></span>
+          </label>
+        </div>
+
+        <h3 style="font-size:.86rem;margin:20px 0 8px;letter-spacing:-.02em;">청구 내용</h3>
+        <div class="fields fields--2">
+          <label class="field">
+            <span class="field-label">청구 원금</span>
+            <span class="input-wrap"><input id="lt-principal" data-num inputmode="numeric" value="10000000" autocomplete="off"><span class="unit">원</span></span>
+          </label>
+          <label class="field">
+            <span class="field-label">지연이자 <span class="hint">없으면 0</span></span>
+            <span class="input-wrap"><input id="lt-interest" data-num inputmode="numeric" value="0" autocomplete="off"><span class="unit">원</span></span>
+          </label>
+          <label class="field">
+            <span class="field-label">지급 기한</span>
+            <span class="input-wrap"><input type="date" id="lt-due" value="2026-12-31"></span>
+          </label>
+          <label class="field">
+            <span class="field-label">작성일</span>
+            <span class="input-wrap"><input type="date" id="lt-date" value="2026-12-17"></span>
+          </label>
+        </div>
+
+        <div class="fields fields--3" style="margin-top:12px;">
+          <label class="field">
+            <span class="field-label">은행</span>
+            <span class="input-wrap"><input type="text" class="plain" id="lt-bank" placeholder="국민은행" autocomplete="off"></span>
+          </label>
+          <label class="field">
+            <span class="field-label">계좌번호</span>
+            <span class="input-wrap"><input type="text" class="plain" id="lt-account" placeholder="000-00-0000-000" autocomplete="off"></span>
+          </label>
+          <label class="field">
+            <span class="field-label">예금주</span>
+            <span class="input-wrap"><input type="text" class="plain" id="lt-holder" placeholder="홍길동" autocomplete="off"></span>
+          </label>
+        </div>
+
+        <div class="fields" style="margin-top:12px;">
+          <label class="field">
+            <span class="field-label">청구 사유 <span class="hint">언제 무엇을 빌려줬는지</span></span>
+            <textarea id="lt-reason" placeholder="2026년 3월 2일, 귀하에게 1,000만 원을 이자 없이 빌려주었고 2026년 9월 30일까지 반환하기로 약정하였습니다. 그러나 기한이 지난 지금까지 반환하지 않고 있습니다."></textarea>
+          </label>
+        </div>
+      </div>
+
+      <div class="card card--result">
+        <h2><span class="num">2</span>초안 미리보기</h2>
+        <p class="sub">그대로 복사해 인쇄하거나 TXT로 저장하세요.</p>
+        <pre class="draft" id="out-letter" style="max-height:480px;overflow:auto;">내용을 입력하면 초안이 만들어집니다.</pre>
+        <div class="btn-row">
+          <button type="button" class="btn btn--primary" id="btn-copy-letter">복사</button>
+          <button type="button" class="btn" id="btn-print-letter">인쇄</button>
+          <button type="button" class="btn" id="btn-save-letter">TXT 저장</button>
+        </div>
+        <p class="note" id="out-letter-note">내용증명은 우체국에서 같은 내용의 서면 2통을 제출하고 1통을 보관하는 방식입니다. 이 초안은 참고용입니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="card" style="margin-top:16px;">
+    <div class="prose" style="margin-top:0;">
+      <h2>적용 기준 (2026년)</h2>
+      <div class="table-wrap" style="margin-top:8px;">
+        <table>
+          <caption>계산에 사용한 값과 근거</caption>
+          <thead><tr><th scope="col">항목</th><th scope="col">값</th><th scope="col">근거</th></tr></thead>
+          <tbody>
+            <tr><td>민사 법정이율</td><td>연 5%</td><td class="wrap-cell">민법 제379조</td></tr>
+            <tr><td>상사 법정이율</td><td>연 6%</td><td class="wrap-cell">상법 제54조</td></tr>
+            <tr><td>소송촉진법 이율</td><td>연 12%</td><td class="wrap-cell">소송촉진 등에 관한 특례법 제3조 (2019. 6. 1.부터)</td></tr>
+            <tr><td>약정이율 상한</td><td>연 20%</td><td class="wrap-cell">이자제한법 제2조</td></tr>
+            <tr><td>인지대</td><td>소가별 0.5% ~ 0.35% + 정액</td><td class="wrap-cell">민사소송 등 인지법 제2조</td></tr>
+            <tr><td>전자소송 인지</td><td>10분의 9</td><td class="wrap-cell">민사소송 등 인지법 제16조</td></tr>
+            <tr><td>송달료 1회분</td><td>5,640원</td><td class="wrap-cell">2026. 7. 1.부터 (e-Post 적용 사건)</td></tr>
+            <tr><td>송달료 회분</td><td>소액 10 · 단독·합의 15 · 항소 12 · 상고 8</td><td class="wrap-cell">송달료규칙 시행 업무처리요령 별표 1</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>계산 공식</h3>
+      <span class="formula">지연손해금 = 원금 × 연이율 × 일수 ÷ 365 (단리 · 원 단위 절사)</span>
+      <span class="formula">인지대 = 소가 × 구간요율 + 정액 (1,000원 미만은 1,000원, 100원 미만 절사)</span>
+      <span class="formula">송달료 = 5,640원 × 회분 × 당사자 수</span>
+
+      <h2 style="margin-top:22px;">자주 묻는 질문</h2>
+      <details>
+        <summary>지연이자와 법정이자는 무엇이 다른가요?</summary>
+        <div class="body"><p>약정이자는 계약으로 정한 이자이고, 법정이자는 약정이 없을 때 법이 정한 이율입니다. 갚을 날이 지난 뒤 발생하는 손해를 지연손해금이라 하며, 약정이율이 있으면 그 이율, 없으면 민법 5%(상행위는 6%)로 계산합니다.</p></div>
+      </details>
+      <details>
+        <summary>소송을 내면 12%가 언제부터 붙나요?</summary>
+        <div class="body"><p>소장이 채무자에게 송달된 다음 날부터입니다. 그 전 기간은 약정이율 또는 민법·상법의 법정이율로 계산하므로, 판결문에는 "송달일까지 연 5%, 그다음 날부터 연 12%"처럼 구간이 나뉘어 적힙니다.</p></div>
+      </details>
+      <details>
+        <summary>인지대는 왜 100원 단위로 떨어지나요?</summary>
+        <div class="body"><p>인지법이 산출한 인지액에서 100원 미만을 버리도록 정하고 있기 때문입니다. 1,000원 미만이면 1,000원으로 올립니다.</p></div>
+      </details>
+      <details>
+        <summary>전자소송으로 내면 얼마나 아끼나요?</summary>
+        <div class="body"><p>인지대가 10분의 9로 줄어듭니다. 소가 1억 원이면 455,000원이 409,500원이 됩니다. 송달료도 전자소송 등록사용자라면 6회분을 넘는 사건에서 자기 몫을 빼고 계산할 수 있습니다.</p></div>
+      </details>
+      <details>
+        <summary>내용증명은 어떻게 보내나요?</summary>
+        <div class="body"><p>같은 내용의 서면 2통을 작성해 우체국에 제출하고, 1통은 발신인 보관용으로 돌려받습니다. 우체국이 발송 사실과 내용을 증명해 주므로, 언제 어떤 청구를 했는지 남기는 증거가 됩니다.</p></div>
+      </details>
+
+      <h2 style="margin-top:22px;">한계와 면책</h2>
+      <p>이 도구는 공개된 법령을 단순화한 <strong>참고용</strong>입니다. 인지대·송달료는 접수 시점의 기준에 따라 달라질 수 있고, 개별 사건의 법률 판단은 변호사 등 전문가의 확인을 받으세요.</p>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="disclaimer">
+      <strong>면책 안내</strong> — 이 페이지는 참고용 계산기이며 법률 자문이 아닙니다. 실제 인지대·송달료는 법원 접수 시점 기준에 따르고, 사건의 판단은 전문가 확인을 받으세요.
+    </p>
+    <div class="meta">
+      <span>© 2026 채권·소송 계산기 · 지연이자 · 인지대 · 내용증명</span>
+      <span><a href="./privacy.html">개인정보처리방침</a> · <a href="#calc">맨 위로</a></span>
+    </div>
+    <div class="links">
+      함께 쓰는 계산기 — <a href="https://yunhaer.github.io/stock-calc/" rel="noopener">주식 물타기·양도세</a> · <a href="https://yunhaer.github.io/dilution-sim/" rel="noopener">CB·유상증자 희석</a> · <a href="https://yunhaer.github.io/health-tax-break-even/" rel="noopener">건보료·금융소득 손익분기</a> · <a href="https://yunhaer.github.io/kosdaq-risk-calc/" rel="noopener">코스닥 관리종목 리스크</a> · <a href="https://yunhaer.github.io/image-tools/" rel="noopener">이미지 압축·리사이즈</a> · <a href="https://yunhaer.github.io/ai-upscaler/" rel="noopener">AI 화질 업스케일러</a> · <a href="https://yunhaer.github.io/pdf-tools/" rel="noopener">PDF 보안 도구</a> · <a href="https://yunhaer.github.io/thumb-maker/" rel="noopener">썸네일 제작기</a> · <a href="https://yunhaer.github.io/qr-studio/" rel="noopener">QR 코드 스튜디오</a>
+    </div>
+  </div>
+</footer>
+
+<div class="modal" id="modal-letter" role="dialog" aria-modal="true" aria-label="내용증명 인쇄 미리보기">
+  <div class="sheet">
+    <header><strong>내용증명 인쇄</strong><button type="button" class="btn btn--sm" id="btn-close-print">닫기</button></header>
+    <div class="body"><pre class="draft" id="modal-letter-body"></pre></div>
+    <footer>
+      <button type="button" class="btn" id="btn-close-print2">닫기</button>
+      <button type="button" class="btn btn--primary" id="btn-do-print">인쇄하기</button>
+    </footer>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ================= 계산 로직 ================= */
+  /* CORE:START */
+  var DAY_MS = 86400000;
+  var RATE_CIVIL = 0.05, RATE_COMMERCIAL = 0.06, RATE_LITIGATION = 0.12;
+  var RATE_CAP = 0.20;
+  var DELIVERY_UNIT = 5640;
+
+  var STAMP_BRACKETS = [
+    { max: 10000000, rate: 0.005, add: 0, label: "1천만 원 미만", formula: "소가 × 0.5%" },
+    { max: 100000000, rate: 0.0045, add: 5000, label: "1천만 ~ 1억 원", formula: "소가 × 0.45% + 5,000원" },
+    { max: 1000000000, rate: 0.004, add: 55000, label: "1억 ~ 10억 원", formula: "소가 × 0.4% + 55,000원" },
+    { max: Infinity, rate: 0.0035, add: 555000, label: "10억 원 이상", formula: "소가 × 0.35% + 555,000원" }
+  ];
+
+  var CASE_ROUNDS = {
+    small: { rounds: 10, label: "소액사건" },
+    single: { rounds: 15, label: "1심 단독사건" },
+    panel: { rounds: 15, label: "1심 합의사건" },
+    appeal: { rounds: 12, label: "항소사건" },
+    supreme: { rounds: 8, label: "상고사건" },
+    payment: { rounds: 6, label: "지급명령" }
+  };
+
+  function isNum(v) { return typeof v === "number" && isFinite(v); }
+
+  /** 'YYYY-MM-DD' → UTC epoch (ms). 잘못된 값이면 null */
+  function parseDate(s) {
+    if (!s) return null;
+    var m = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(String(s).trim());
+    if (!m) return null;
+    var y = +m[1], mo = +m[2], d = +m[3];
+    if (mo < 1 || mo > 12 || d < 1 || d > 31) return null;
+    return Date.UTC(y, mo - 1, d);
+  }
+
+  function daysBetween(a, b) {
+    var A = parseDate(a), B = parseDate(b);
+    if (A === null || B === null) return null;
+    return Math.round((B - A) / DAY_MS);
+  }
+
+  /** 단일 이율 지연손해금 */
+  function delayInterest(o) {
+    var principal = Math.max(0, o.principal || 0);
+    var rate = Math.max(0, o.rate || 0);
+    var diff = daysBetween(o.start, o.end);
+    var days = diff === null ? 0 : Math.max(0, diff) + (o.includeEnd ? 1 : 0);
+    var interest = Math.floor(principal * rate * days / 365);
+    return {
+      days: days, principal: principal, rate: rate,
+      interest: interest, total: principal + interest,
+      daily: principal * rate / 365,
+      valid: diff !== null && diff >= 0
+    };
+  }
+
+  /** 소송 전·후 이율 분할 */
+  function splitInterest(o) {
+    var principal = Math.max(0, o.principal || 0);
+    var preRate = Math.max(0, o.preRate || 0);
+    var postRate = isNum(o.postRate) ? o.postRate : RATE_LITIGATION;
+    var d1 = daysBetween(o.start, o.served);
+    var d2 = daysBetween(o.served, o.end);
+    var preDays = d1 === null ? 0 : Math.max(0, d1) + 1;    /* 송달일까지 */
+    var postDays = d2 === null ? 0 : Math.max(0, d2);        /* 송달 다음 날부터 */
+    var pre = Math.floor(principal * preRate * preDays / 365);
+    var post = Math.floor(principal * postRate * postDays / 365);
+    return {
+      principal: principal, preDays: preDays, postDays: postDays,
+      preRate: preRate, postRate: postRate,
+      pre: pre, post: post, total: pre + post,
+      interest: pre + post, days: preDays + postDays,
+      grandTotal: principal + pre + post,
+      valid: d1 !== null && d2 !== null && d1 >= 0 && d2 >= 0
+    };
+  }
+
+  /** 민사소송 인지대 */
+  function stampDuty(amount, opts) {
+    var o = opts || {};
+    var a = Math.max(0, amount || 0);
+    var bracket = STAMP_BRACKETS[STAMP_BRACKETS.length - 1];
+    for (var i = 0; i < STAMP_BRACKETS.length; i++) {
+      if (a < STAMP_BRACKETS[i].max) { bracket = STAMP_BRACKETS[i]; break; }
+    }
+    var raw = a * bracket.rate + bracket.add;
+    var memo = bracket.formula;
+    if (o.paymentOrder) { raw = raw / 10; memo += " × 1/10 (지급명령)"; }
+    if (o.instance === "appeal") { raw = raw * 1.5; memo += " × 1.5 (항소)"; }
+    if (o.instance === "supreme") { raw = raw * 2; memo += " × 2 (상고)"; }
+    var beforeDiscount = Math.floor(raw / 100) * 100;
+    var discounted = beforeDiscount;
+    if (o.electronic) {
+      discounted = Math.floor(raw * 0.9 / 100) * 100;
+      memo += " × 0.9 (전자소송)";
+    }
+    var amountFinal = Math.max(1000, discounted);
+    return {
+      amount: amountFinal,
+      raw: raw,
+      beforeDiscount: Math.max(1000, beforeDiscount),
+      discount: Math.max(1000, beforeDiscount) - amountFinal,
+      bracket: bracket.label,
+      formula: memo,
+      base: a
+    };
+  }
+
+  /** 송달료 */
+  function deliveryFee(o) {
+    var caseType = o.caseType || "small";
+    var info = CASE_ROUNDS[caseType] || CASE_ROUNDS.single;
+    var parties = Math.max(1, Math.round(o.parties || 1));
+    var payers = parties;
+    var ownExcluded = false;
+    if (o.electronic && o.excludeOwn !== false && info.rounds > 6 && parties > 1) {
+      payers = parties - 1;
+      ownExcluded = true;
+    }
+    var total = DELIVERY_UNIT * info.rounds * payers;
+    return {
+      caseType: caseType, label: info.label, rounds: info.rounds,
+      parties: parties, payers: payers, unit: DELIVERY_UNIT,
+      total: total, ownExcluded: ownExcluded
+    };
+  }
+
+  /** 소가로 사건 종류 추정 */
+  function caseTypeFor(amount, instance) {
+    if (instance === "appeal") return "appeal";
+    if (instance === "supreme") return "supreme";
+    if (amount <= 30000000) return "small";
+    if (amount <= 500000000) return "single";
+    return "panel";
+  }
+
+  /** 내용증명 초안 */
+  function buildDemandLetter(f) {
+    var principal = Math.max(0, f.principal || 0);
+    var interest = Math.max(0, f.interest || 0);
+    var total = principal + interest;
+    var name = (f.senderName || "").trim() || "○○○";
+    var rname = (f.receiverName || "").trim() || "○○○";
+    var lines = [];
+
+    lines.push("내  용  증  명");
+    lines.push("");
+    lines.push("발신인  " + name);
+    if (f.senderAddr) lines.push("        " + f.senderAddr);
+    if (f.senderTel) lines.push("        " + f.senderTel);
+    lines.push("수신인  " + rname);
+    if (f.receiverAddr) lines.push("        " + f.receiverAddr);
+    lines.push("");
+    lines.push("1. 청구 금액");
+    var amountLine = "   금 " + fmtNum(total) + "원 (일금 " + koreanAmount(total) + " 원정)";
+    if (interest > 0) {
+      amountLine += "\n   ※ 원금 " + fmtNum(principal) + "원 + 지연이자 " + fmtNum(interest) + "원";
+    }
+    lines.push(amountLine);
+    lines.push("");
+    lines.push("2. 청구 원인");
+    var reason = (f.reason || "").trim();
+    if (reason) {
+      reason.split(/\n+/).forEach(function (r) { lines.push("   " + r.trim()); });
+    } else {
+      lines.push("   귀하에 대한 채권이 변제기에도 변제되지 않았습니다.");
+    }
+    lines.push("");
+    lines.push("3. 지급 기한 및 방법");
+    lines.push("   " + (f.dueDate ? formatKoreanDate(f.dueDate) : "○○년 ○월 ○일") + "까지 아래 계좌로 지급하여 주시기 바랍니다.");
+    if (f.bank || f.account) {
+      var acct = [];
+      if (f.bank) acct.push(f.bank);
+      if (f.account) acct.push(f.account);
+      lines.push("   " + acct.join(" ") + (f.holder ? " (예금주: " + f.holder + ")" : ""));
+    }
+    lines.push("");
+    lines.push("4. 안내");
+    lines.push("   위 기한까지 지급되지 않을 경우 법적 절차를 진행할 수 있으며,");
+    lines.push("   본 내용증명은 그에 대한 증거자료로 사용됩니다.");
+    lines.push("");
+    lines.push("");
+    lines.push("   " + (f.writeDate ? formatKoreanDate(f.writeDate) : "○○년 ○월 ○일"));
+    lines.push("");
+    lines.push("   발신인  " + name + "  (인)");
+    return lines.join("\n");
+  }
+
+  function formatKoreanDate(s) {
+    var t = parseDate(s);
+    if (t === null) return s || "";
+    var d = new Date(t);
+    return d.getUTCFullYear() + "년 " + (d.getUTCMonth() + 1) + "월 " + d.getUTCDate() + "일";
+  }
+
+  /** 금액을 한글 수로 (내용증명 표기용) */
+  function koreanAmount(n) {
+    n = Math.floor(Math.abs(n || 0));
+    if (n === 0) return "영";
+    var d = ["", "일", "이", "삼", "사", "오", "육", "칠", "팔", "구"];
+    var u = ["", "십", "백", "천"];
+    var big = ["", "만", "억", "조", "경"];
+    var groups = [];
+    while (n > 0) { groups.push(n % 10000); n = Math.floor(n / 10000); }
+    var out = "";
+    for (var i = groups.length - 1; i >= 0; i--) {
+      var g = groups[i];
+      if (!g) continue;
+      var str = String(g);
+      var part = "";
+      for (var j = 0; j < str.length; j++) {
+        var digit = +str.charAt(j);
+        if (digit === 0) continue;
+        part += d[digit] + u[str.length - 1 - j];
+      }
+      out += part + big[i];
+    }
+    return out;
+  }
+
+  function fmtNum(n) {
+    var s = String(Math.round(n));
+    return s.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  }
+
+  /* ================= 포맷 ================= */
+  function fmt(n) { return isNum(n) ? fmtNum(n) : "—"; }
+  function won(n) { return fmt(n) + "원"; }
+  function pctStr(r) { return isNum(r) ? (r * 100).toFixed(r * 100 % 1 === 0 ? 0 : 1) + "%" : "—"; }
+  /* CORE:END */
+
+  /* ================= UI ================= */
+  var $ = function (id) { return document.getElementById(id); };
+
+  function readMoney(el) {
+    if (!el) return 0;
+    var raw = String(el.value || "").replace(/[^0-9.-]/g, "");
+    var v = parseFloat(raw);
+    return isFinite(v) ? Math.max(0, Math.round(v)) : 0;
+  }
+  function readFloat(el) {
+    var v = parseFloat(String(el.value || "").replace(/[^0-9.]/g, ""));
+    return isFinite(v) ? v : 0;
+  }
+  function bindMoney(el) {
+    el.addEventListener("blur", function () {
+      var v = readMoney(el);
+      el.value = v ? fmtNum(v) : (el.value === "" ? "" : "0");
+    });
+    el.addEventListener("focus", function () {
+      var v = readMoney(el);
+      el.value = v ? String(v) : "";
+    });
+  }
+
+  function currentRate() {
+    var sel = $("sel-rate").value;
+    if (sel === "custom") return readFloat($("in-custom-rate")) / 100;
+    return parseFloat(sel);
+  }
+
+  function renderInterest() {
+    var principal = readMoney($("in-principal"));
+    var split = $("chk-split").checked;
+    var includeEnd = $("chk-include-end").checked;
+    $("wrap-custom-rate").hidden = $("sel-rate").value !== "custom";
+    $("wrap-split").hidden = !split;
+
+    var tb = $("out-interest-table");
+    tb.innerHTML = "";
+    var res, rows;
+
+    if (split) {
+      var preRate = readFloat($("in-pre-rate")) / 100;
+      res = splitInterest({
+        principal: principal, start: $("in-start").value, served: $("in-served").value,
+        end: $("in-end").value, preRate: preRate, postRate: RATE_LITIGATION
+      });
+      rows = [
+        ["소송 전", res.preDays, preRate, res.pre],
+        ["소송 후", res.postDays, RATE_LITIGATION, res.post]
+      ];
+      $("out-principal").textContent = won(principal);
+      $("out-rate").textContent = pctStr(preRate) + " → " + pctStr(RATE_LITIGATION);
+      $("out-interest-days").textContent = "총 " + fmt(res.days) + "일 · " + fmt(res.preDays) + "일 + " + fmt(res.postDays) + "일";
+      $("out-interest").textContent = won(res.total);
+      $("out-total").textContent = won(res.grandTotal);
+      $("out-daily").textContent = won(principal * preRate / 365) + " → " + won(principal * RATE_LITIGATION / 365);
+      $("out-interest-note").textContent = "송달일까지는 소송 전 이율, 송달 다음 날부터 연 12%를 적용했습니다.";
+    } else {
+      var rate = currentRate();
+      res = delayInterest({
+        principal: principal, start: $("in-start").value, end: $("in-end").value,
+        rate: rate, includeEnd: includeEnd
+      });
+      rows = [["전체 기간", res.days, rate, res.interest]];
+      $("out-principal").textContent = won(principal);
+      $("out-rate").textContent = pctStr(rate) + (includeEnd ? " (종료일 포함)" : "");
+      $("out-interest-days").textContent = fmt(res.days) + "일 기준";
+      $("out-interest").textContent = won(res.interest);
+      $("out-total").textContent = won(res.total);
+      $("out-daily").textContent = won(res.daily);
+      $("out-interest-note").textContent = "원금 × 연이율 × 일수 ÷ 365로 단리 계산하고 원 단위 미만은 버렸습니다.";
+    }
+
+    rows.forEach(function (r) {
+      var tr = document.createElement("tr");
+      tr.innerHTML = "<td></td><td></td><td></td><td></td>";
+      tr.children[0].textContent = r[0];
+      tr.children[1].textContent = fmt(r[1]) + "일";
+      tr.children[2].textContent = pctStr(r[2]);
+      tr.children[3].textContent = won(r[3]);
+      tb.appendChild(tr);
+    });
+
+    var warn = $("out-rate-warn");
+    if (!split && currentRate() > RATE_CAP) {
+      warn.hidden = false;
+      warn.textContent = "약정이율이 이자제한법 상한(연 20%)을 넘습니다. 초과 부분은 무효가 될 수 있어 실제 청구 가능액은 20%로 제한됩니다.";
+    } else if (!res.valid) {
+      warn.hidden = false;
+      warn.textContent = "날짜를 확인해 주세요. 종료일이 기산일보다 빠르면 계산되지 않습니다.";
+    } else {
+      warn.hidden = true;
+      warn.textContent = "";
+    }
+  }
+
+  function renderFee() {
+    var amount = readMoney($("in-claim"));
+    var instance = $("sel-instance").value;
+    var caseSel = $("sel-case").value;
+    var parties = Math.max(1, Math.round(readFloat($("in-parties")) || 1));
+    var electronic = $("sel-filing").value === "electronic";
+    var paymentOrder = $("chk-payment").checked;
+    var excludeOwn = $("chk-own-share").checked;
+
+    var caseType = caseSel === "auto" ? caseTypeFor(amount, instance) : caseSel;
+
+    var stamp = stampDuty(amount, {
+      instance: instance, electronic: electronic, paymentOrder: paymentOrder
+    });
+    var delivery = deliveryFee({
+      caseType: caseType, parties: parties, electronic: electronic && excludeOwn, excludeOwn: excludeOwn
+    });
+
+    $("out-fee-total").textContent = won(stamp.amount + delivery.total);
+    $("out-fee-case").textContent = delivery.label + " · " + (electronic ? "전자소송" : "서면 접수");
+    $("out-stamp").textContent = won(stamp.amount);
+    $("out-stamp-bracket").textContent = stamp.bracket;
+    $("out-stamp-formula").textContent = stamp.formula;
+    $("out-stamp-discount").textContent = stamp.discount > 0 ? "−" + won(stamp.discount) : "없음";
+    $("out-delivery").textContent = won(delivery.total);
+    $("out-delivery-formula").textContent = fmt(delivery.unit) + "원 × " + delivery.rounds + "회분 × " + delivery.payers + "명" +
+      (delivery.ownExcluded ? " (내 몫 제외)" : "");
+    $("out-fee-sum").textContent = won(stamp.amount + delivery.total);
+
+    $("out-fee-note").textContent = paymentOrder
+      ? "지급명령은 인지대의 10분의 1만 냅니다. 상대가 이의신청하면 소송으로 넘어가 차액을 추가로 내야 합니다."
+      : (electronic ? "전자소송은 인지대가 10분의 9로 줄고, 등록사용자는 6회분 초과 사건에서 자기 송달료 몫을 빼고 계산할 수 있습니다." :
+        "방문·우편 접수 기준입니다. 소가 3,000만 원 이하는 소액사건으로 10회분을 예납합니다.");
+  }
+
+  function letterFields() {
+    return {
+      senderName: $("lt-sender").value,
+      senderAddr: $("lt-sender-addr").value,
+      senderTel: $("lt-sender-tel").value,
+      receiverName: $("lt-receiver").value,
+      receiverAddr: $("lt-receiver-addr").value,
+      principal: readMoney($("lt-principal")),
+      interest: readMoney($("lt-interest")),
+      dueDate: $("lt-due").value,
+      writeDate: $("lt-date").value,
+      bank: $("lt-bank").value,
+      account: $("lt-account").value,
+      holder: $("lt-holder").value,
+      reason: $("lt-reason").value
+    };
+  }
+
+  function renderLetter() {
+    var text = buildDemandLetter(letterFields());
+    $("out-letter").textContent = text;
+    return text;
+  }
+
+  function copyText(text, done) {
+    if (typeof navigator !== "undefined" && navigator.clipboard && navigator.clipboard.writeText) {
+      try {
+        navigator.clipboard.writeText(text).then(function () { if (done) done(true); }, function () { if (done) done(false); });
+        return;
+      } catch (e) { /* fallthrough */ }
+    }
+    if (done) done(false);
+  }
+
+  function saveTxt(text, filename) {
+    if (typeof Blob === "undefined" || typeof URL === "undefined" || !URL.createObjectURL) return false;
+    var blob = new Blob([text], { type: "text/plain;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+    return true;
+  }
+
+  function flash(btn, msg) {
+    var original = btn.getAttribute("data-label") || btn.textContent;
+    btn.setAttribute("data-label", original);
+    btn.textContent = msg;
+    setTimeout(function () { btn.textContent = original; }, 1600);
+  }
+
+  function initTabs() {
+    var tabs = document.querySelectorAll('[role="tab"]');
+    tabs.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        tabs.forEach(function (b) {
+          b.setAttribute("aria-selected", b === btn ? "true" : "false");
+          var panel = document.getElementById(b.getAttribute("aria-controls"));
+          if (panel) panel.classList.toggle("is-active", b === btn);
+        });
+      });
+      btn.addEventListener("keydown", function (e) {
+        if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+        var list = Array.prototype.slice.call(tabs);
+        var i = list.indexOf(btn);
+        var next = list[(i + (e.key === "ArrowRight" ? 1 : list.length - 1)) % list.length];
+        next.focus();
+        next.click();
+      });
+    });
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    ["in-principal", "in-claim"].forEach(function (id) {
+      var el = $(id);
+      if (!el) return;
+      bindMoney(el);
+      el.addEventListener("input", id === "in-claim" ? renderFee : renderInterest);
+    });
+    ["in-start", "in-end", "in-served", "in-custom-rate", "in-pre-rate"].forEach(function (id) {
+      $(id).addEventListener("input", renderInterest);
+      $(id).addEventListener("change", renderInterest);
+    });
+    ["chk-include-end", "chk-split"].forEach(function (id) { $(id).addEventListener("change", renderInterest); });
+    $("sel-rate").addEventListener("change", renderInterest);
+
+    ["sel-instance", "sel-case", "sel-filing"].forEach(function (id) { $(id).addEventListener("change", renderFee); });
+    ["chk-payment", "chk-own-share"].forEach(function (id) { $(id).addEventListener("change", renderFee); });
+    $("in-parties").addEventListener("input", renderFee);
+
+    ["lt-sender", "lt-sender-addr", "lt-sender-tel", "lt-receiver", "lt-receiver-addr",
+      "lt-due", "lt-date", "lt-bank", "lt-account", "lt-holder", "lt-reason"].forEach(function (id) {
+      $(id).addEventListener("input", renderLetter);
+      $(id).addEventListener("change", renderLetter);
+    });
+    ["lt-principal", "lt-interest"].forEach(function (id) {
+      var el = $(id);
+      bindMoney(el);
+      el.addEventListener("input", renderLetter);
+    });
+
+    $("btn-copy-letter").addEventListener("click", function () {
+      var btn = this;
+      copyText(renderLetter(), function (ok) { flash(btn, ok ? "복사됨" : "복사 실패"); });
+    });
+    $("btn-print-letter").addEventListener("click", function () {
+      var text = renderLetter();
+      $("modal-letter-body").textContent = text;
+      $("modal-letter").classList.add("is-open");
+    });
+    $("btn-save-letter").addEventListener("click", function () {
+      var btn = this;
+      var name = ($("lt-receiver").value || "수신인").trim();
+      var ok = saveTxt(renderLetter(), "내용증명_" + name + ".txt");
+      flash(btn, ok ? "저장됨" : "저장 불가");
+    });
+    ["btn-close-print", "btn-close-print2"].forEach(function (id) {
+      $(id).addEventListener("click", function () { $("modal-letter").classList.remove("is-open"); });
+    });
+    $("btn-do-print").addEventListener("click", function () {
+      document.body.classList.add("printing");
+      if (typeof window !== "undefined" && window.print) window.print();
+      setTimeout(function () { document.body.classList.remove("printing"); }, 200);
+    });
+
+    $("btn-copy-interest").addEventListener("click", function () {
+      var btn = this;
+      var text = [
+        "지연손해금 계산",
+        "원금: " + $("out-principal").textContent,
+        "이율: " + $("out-rate").textContent,
+        "기간: " + $("out-interest-days").textContent,
+        "지연손해금: " + $("out-interest").textContent,
+        "원리금 합계: " + $("out-total").textContent
+      ].join("\n");
+      copyText(text, function (ok) { flash(btn, ok ? "복사됨" : "복사 실패"); });
+    });
+    $("btn-to-letter").addEventListener("click", function () {
+      var interestText = String($("out-interest").textContent).replace(/[^0-9]/g, "");
+      $("lt-principal").value = fmtNum(readMoney($("in-principal")));
+      $("lt-interest").value = fmtNum(parseInt(interestText, 10) || 0);
+      renderLetter();
+      var tab = $("tab-letter");
+      if (tab) tab.click();
+      var btn = this;
+      flash(btn, "반영됨");
+    });
+    $("btn-copy-fee").addEventListener("click", function () {
+      var btn = this;
+      var text = [
+        "소송 비용 계산",
+        "소가: " + won(readMoney($("in-claim"))),
+        "인지대: " + $("out-stamp").textContent,
+        "송달료: " + $("out-delivery").textContent + " (" + $("out-delivery-formula").textContent + ")",
+        "합계: " + $("out-fee-sum").textContent
+      ].join("\n");
+      copyText(text, function (ok) { flash(btn, ok ? "복사됨" : "복사 실패"); });
+    });
+
+    initTabs();
+    renderFee();
+    renderLetter();
+    renderInterest();
+  });
+})();
+</script>
+
+</body>
+</html>
