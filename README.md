@@ -2,8 +2,8 @@
 
 법정이율 5%·6%·12% 지연손해금, 소가별 인지대와 송달료, 내용증명 초안을 한 화면에서.
 
-- 라이브: https://yunhaer.github.io/legal-claims-kit/
-- 개인정보처리방침: https://yunhaer.github.io/legal-claims-kit/privacy.html
+- 라이브: https://yunhaer.com/legal-claims-kit/
+- 개인정보처리방침: https://yunhaer.com/legal-claims-kit/privacy.html
 
 ## 기능
 - 민법 5%·상법 6%·소송촉진법 12% 및 약정이율 지연손해금 일할 계산
@@ -23,4 +23,4 @@
 ## 면책
 참고용 계산기이며 법률 자문이 아닙니다. 인지대·송달료는 법원 접수 시점 기준으로 달라질 수 있고, 개별 사건의 판단은 전문가 확인을 받으세요.
 
-문의: iamkimuk@gmail.com
+문의: contact@yunhaer.com
