@@ -580,6 +580,54 @@
     body.printing .draft{ border:0; background:#fff; font-size:11pt; line-height:1.9; white-space:pre-wrap; }
   }
 </style>
+<style id="common-disclaimer-css">
+  /* ── 공통 면책·공식 출처 (2026-12-18) ── */
+  .tool-disclaimer{
+    box-sizing:border-box;
+    max-width:100%;
+    margin:18px 0 0;
+    padding:15px 18px;
+    background:var(--card);
+    border:1px solid var(--border);
+    border-left:4px solid var(--primary);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    color:var(--text);
+    font-size:.86rem;
+    line-height:1.7;
+    overflow-wrap:anywhere;
+    word-break:keep-all;
+  }
+  .tool-disclaimer h2{
+    display:block;
+    margin:0 0 6px;
+    padding:0;
+    border:0;
+    font-size:.98rem;
+    font-weight:800;
+    letter-spacing:-.02em;
+    color:var(--text);
+  }
+  .tool-disclaimer p{
+    margin:0 0 6px;
+    font-size:.86rem;
+    line-height:1.7;
+    color:var(--muted);
+  }
+  .tool-disclaimer p:last-child{ margin-bottom:0; }
+  .tool-disclaimer strong{ color:var(--text); font-weight:700; }
+  .tool-disclaimer .tool-disclaimer-main{ color:var(--text); }
+  .tool-disclaimer a{
+    color:var(--primary);
+    text-decoration:underline;
+    text-underline-offset:2px;
+  }
+  @media (max-width:480px){
+    .tool-disclaimer{ padding:13px 13px; font-size:.81rem; }
+    .tool-disclaimer h2{ font-size:.93rem; }
+    .tool-disclaimer p{ font-size:.81rem; }
+  }
+</style>
 </head>
 <body>
 <a class="skip" href="#calc">계산기로 바로 가기</a>
@@ -897,6 +945,14 @@
         <p class="note" id="out-letter-note">내용증명은 우체국에서 같은 내용의 서면 2통을 제출하고 1통을 보관하는 방식입니다. 이 초안은 참고용입니다.</p>
       </div>
     </div>
+  </section>
+
+  <!-- common-disclaimer 2026-12-18: 비전문가 제작·참고용 면책 + 공식 출처 -->
+  <section class="tool-disclaimer" id="tool-disclaimer" aria-label="면책 안내 및 공식 출처">
+    <h2>면책 안내 · 공식 출처</h2>
+    <p class="tool-disclaimer-main"><strong>비전문가가 제작한 단순 모의 계산(참고)용 도구이며, 법적·세무·투자 효력이 없습니다.</strong> 최종 신고·투자·계약·법적 판단 전에 반드시 공식 기관 또는 전문가에게 다시 확인하세요.</p>
+    <p class="tool-disclaimer-src"><strong>공식 출처</strong> — <a href="https://www.law.go.kr/" target="_blank" rel="noopener">법제처 국가법령정보센터</a>(민법·상법·소송촉진 등에 관한 특례법) · <a href="https://www.klac.or.kr/" target="_blank" rel="noopener">대한법률구조공단</a>(법률 상담·구조 안내) · <a href="https://ecfs.scourt.go.kr/" target="_blank" rel="noopener">대법원 전자소송</a>(인지대·송달료 안내) · <a href="https://www.epost.go.kr/" target="_blank" rel="noopener">우체국</a>(내용증명)</p>
+    <p class="tool-disclaimer-note">인지대·송달료는 법원 접수 시점 기준이며, 개별 사건의 판단은 전문가 확인이 필요합니다.</p>
   </section>
 
   <section class="card prose" style="margin-top:16px;">
